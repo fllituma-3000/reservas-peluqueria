@@ -3,7 +3,6 @@ import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { PrismaService } from './prisma/prisma.service';
-import { ServicesModule } from './services/infrastructure/services.module';
 import { RbacModule } from './rbac/rbac.module';
 import { EmployeesModule } from './employees/employees.module';
 import { SchedulesModule } from './schedules/schedules.module';
@@ -22,15 +21,14 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: 'YOUR_APP_SECRET',
       serviceId: 'reservas-peluqueria',
     }),
-    ServicesModule,
     RbacModule,
     EmployeesModule,
     SchedulesModule,
     BookingsModule,
     PaymentsModule,
     AuditModule,
+    ServicesModule,
     UsersModule,
-    
   ],
   controllers: [AppController],
   providers: [AppService, PrismaService],
